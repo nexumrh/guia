@@ -140,6 +140,7 @@ GV = [
 def gerar_gv():
     idx = '<div class="cartao"><h2 style="margin:0 0 12px;font-size:18px;color:var(--navy)">Assuntos</h2><div class="indice">' + ''.join(
         f'<a href="#{i}"><span class="n">{n}</span><span><b>{t}</b><small>{s} · {m} de leitura</small></span></a>' for n, (i, t, m, s, _) in enumerate(GV, 1)) + '</div></div>'
+    idx += aviso('info', 'Aulas em vídeo', 'Cada assunto deste guia tem aula em vídeo, gravada nas telas do próprio sistema, na <b>Academia NexumCell</b>: no portal, abra <b>Treinamento</b>. As aulas obrigatórias liberam as vendas.')
     secs = ''.join(f'<section class="cartao assunto" id="{i}" data-busca><div class="cab"><small>Assunto {n} de {len(GV)} · {m}</small><a href="#topo">Voltar ao índice</a></div><h2>{t}</h2>{"".join(c)}</section>'
                    for n, (i, t, m, s, c) in enumerate(GV, 1))
     return pagina('guia-do-vendedor.html', 'Guia do Vendedor', 'Guia do Vendedor', 'Vender certo, do primeiro acesso à trava confirmada',

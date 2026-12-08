@@ -44,3 +44,20 @@
     l.querySelectorAll('input').forEach((i,n)=>{ i.checked=!!s[n]; i.closest('li').classList.toggle('feito',i.checked);
       i.addEventListener('change',()=>{ s[n]=i.checked; i.closest('li').classList.toggle('feito',i.checked); try{ localStorage.setItem(k,JSON.stringify(s)); }catch(e){} }); }); });
 })();
+/* dez/2026: "Isso resolveu?" em cada assunto (as respostas vão para o dono melhorar os textos) */
+(function(){
+  const pag=(location.pathname.split('/').pop()||'index.html').replace('.html','');
+  if(!['guia-do-vendedor','guia-do-gerente','resolve-rapido','codigos'].includes(pag)) return;
+  let api=null; const base=()=>api||(api=fetch('assets/api.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>String(j.api||'').replace(/\/$/,'')).catch(()=>''));
+  document.querySelectorAll('section.assunto[id]').forEach(sec=>{
+    const k='nxfb:'+pag+':'+sec.id, d=document.createElement('div');
+    d.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--linha);font-size:14px;color:var(--sub)';
+    if(localStorage.getItem(k)){ d.textContent='Obrigado pela resposta!'; sec.appendChild(d); return; }
+    d.innerHTML='<span>Isso resolveu?</span><button class="bt" data-u="1">👍 Sim</button><button class="bt" data-u="0">👎 Não</button>';
+    d.addEventListener('click',async e=>{ const b=e.target.closest('[data-u]'); if(!b) return; const util=b.dataset.u==='1';
+      d.innerHTML=util?'Que bom! Obrigado.':'Obrigado. Vamos melhorar este texto. Se precisar agora, abra o chat do SOLUTION e escreva <b>atendente</b>.';
+      try{ localStorage.setItem(k,'1'); }catch(er){}
+      try{ const u=await base(); if(u) fetch(u+'/api/guia-feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pagina:pag,secao:sec.id,util})}); }catch(er){} });
+    sec.appendChild(d);
+  });
+})();
