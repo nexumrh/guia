@@ -7,7 +7,7 @@ WA = 'https://wa.me/5545999652260'
 URL = {'vendedor': 'https://nexumrh.github.io/vendedor/', 'gerente': 'https://nexumrh.github.io/gerente/',
        'cliente': 'https://nexumrh.github.io/cliente/', 'seja': 'https://nexumrh.github.io/cliente/seja-cliente.html'}
 IMG = 'assets/img/'
-MENU = [('index.html', 'Início'), ('guia-do-vendedor.html', 'Guia do Vendedor'), ('guia-do-gerente.html', 'Guia do Gerente'), ('mensagens.html', 'Mensagens prontas'),
+MENU = [('index.html', 'Início'), ('atualizacoes.html', 'Atualizações'), ('guia-do-vendedor.html', 'Guia do Vendedor'), ('guia-do-gerente.html', 'Guia do Gerente'), ('mensagens.html', 'Mensagens prontas'),
         ('resolve-rapido.html', 'Resolve Rápido'), ('faq.html', 'Perguntas frequentes'), ('codigos.html', 'Códigos de erro')]
 ICS = {
  'livro': '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v5H6.5A2.5 2.5 0 0 1 4 19.5z"/>',
@@ -17,6 +17,7 @@ ICS = {
  'busca': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  'cima': '<path d="m6 15 6-6 6 6"/>',
  'loja': '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
+  'novo': '<path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8z"/>',
  'msg': '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
 }
 svg = lambda k, w=20: f'<svg viewBox="0 0 24 24" width="{w}" height="{w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICS[k]}</svg>'
@@ -429,8 +430,46 @@ def gerar_cod():
     return pagina('codigos.html', 'Códigos de erro', 'Códigos de erro', 'O que cada código significa e o que fazer',
                   'Quando o sistema mostrar um código, procure aqui. Informe sempre o código no chat do portal.', idx + corpo, 'Digite o código ou o problema (ex.: 1010)')
 
+# =========================================================== ATUALIZAÇÕES (o que mudou no sistema)
+ATU = [
+ ('2026-12-08', 'Venda mais segura, no padrão das grandes financeiras de celular', [
+   ('Confirmação do cliente por código', 'Vendedor e gerente',
+    'Na etapa <b>Contato e endereço</b> apareceu o quadro <b>Confirmação do cliente</b>. O sistema manda um código de 6 números para o <b>WhatsApp</b> e para o <b>e-mail</b> do cliente; ele lê no celular e fala para você digitar.',
+    ['Peça o celular e o e-mail do próprio cliente (não de parente).', 'Toque em <b>Enviar código</b>, espere chegar e digite o que o cliente falar.', 'Sem confirmar, a proposta não é enviada para análise.', 'O código vale 10 minutos. Se não chegar, toque em Reenviar depois de 1 minuto.']),
+   ('Pontuação do cliente: MA, AL, ME, BA e MB', 'Vendedor e gerente',
+    'Na aprovação aparece a <b>pontuação</b> do cliente: MA (muito alto), AL (alto), ME (médio), BA (baixo) ou MB (muito baixo). A pontuação já define a <b>entrada mínima</b>, o <b>valor máximo financiado</b> e o <b>número máximo de parcelas</b>.',
+    ['Explique ao cliente: quanto melhor a pontuação, menor a entrada e mais parcelas.', 'Na escolha do aparelho, as parcelas acima do permitido não aparecem e a entrada já começa no mínimo da pontuação.', 'Quem paga em dia sobe de pontuação na próxima compra.']),
+   ('Reprovado só pode pedir de novo depois de 60 dias', 'Vendedor e gerente',
+    'Quando o crédito é recusado, o CPF só pode fazer uma nova solicitação depois de <b>60 dias</b>. A tela de reprovação mostra a data a partir da qual pode tentar de novo.',
+    ['Não tente refazer a proposta no mesmo dia: o sistema bloqueia.', 'Anote a data e convide o cliente a voltar, ou ofereça a compra à vista.']),
+   ('Regras do documento', 'Vendedor e gerente',
+    'Só aceitamos documento com até <b>10 anos de emissão</b>. O <b>RG precisa ter o número do CPF impresso</b>. A CNH vale normalmente (física ou digital).',
+    ['Documento antigo: peça a CNH ou um RG mais novo.', 'RG sem CPF: o sistema pergunta se o CPF está impresso. Só confirme se estiver mesmo.', 'Documento digital continua aceito pelo aplicativo oficial (gov.br / CDT).']),
+   ('Simulador com barra e cronograma das parcelas', 'Vendedor e gerente',
+    'Na escolha do aparelho, a entrada ganhou uma <b>barra para arrastar</b>, o dia do pagamento pode ser <b>qualquer dia de 1 a 28</b> e há o <b>cronograma</b> com a data e o valor de cada parcela.',
+    ['Arraste a barra junto com o cliente para achar a parcela que cabe no bolso.', 'Abra o cronograma e mostre todas as datas antes de gerar o contrato.']),
+   ('Aparelhos aceitos na trava', 'Gerente e Dono',
+    'O catálogo tem a lista <b>Aparelhos aceitos na trava</b>: entra sozinho o modelo que já teve instalação concluída, ou o que o Dono marcar como testado. Com a regra ligada, só esses modelos são vendidos com trava.',
+    ['Modelo novo? Faça uma instalação de teste e peça ao Dono para marcar como testado.']),
+   ('Chip retirado ou trocado', 'Vendedor e gerente',
+    'Se o Dono ligar a opção, o aparelho <b>trava quando o cliente tira o chip</b> (por mais de algumas horas) ou coloca outro chip. É a mesma regra da PayJoy e da CrediSmart.',
+    ['Na venda, avise: o chip cadastrado precisa ficar no aparelho durante o financiamento.', 'Cliente trocou de número? Ele deve procurar a loja para liberar o chip novo.']),
+ ]),
+]
+def gerar_atu():
+    corpo = '<div class="cartao"><p style="margin:0">O que mudou no sistema, do mais novo para o mais antigo. Cada novidade diz <b>para quem é</b> e <b>o que fazer</b>.</p></div>'
+    for data, tit, itens in ATU:
+        dbr = '/'.join(reversed(data.split('-')))
+        corpo += f'<section class="cartao assunto" data-grupo><div class="cab"><small>Atualização de {dbr}</small><a href="#topo">Menu</a></div><h2>{tit}</h2>'
+        for t, quem, txt, fazer in itens:
+            corpo += f'<div data-busca style="padding:14px 0;border-bottom:1px solid var(--linha)"><div class="tt"><b>{t}</b> <span class="cod" style="font-size:11px">{quem}</span></div><p style="margin:6px 0">{txt}</p>{lista("sim", fazer)}</div>'
+        corpo += '</section>'
+    return pagina('atualizacoes.html', 'Atualizações', 'Atualizações', 'O que há de novo no sistema',
+                  'As mudanças mais recentes e o que você precisa fazer em cada uma.', corpo, 'Buscar nas atualizações (ex.: código, pontuação, chip)')
+
 def gerar_index():
-    cards = [('guia-do-vendedor.html', 'livro', 'Guia do Vendedor', 'Rotina do dia, passo a passo da venda, objeções, entrega, trava e onde pedir ajuda.', f'{len(GV)} assuntos'),
+    cards = [('atualizacoes.html', 'novo', 'Atualizações', f'Novidades de {"/".join(reversed(ATU[0][0].split("-")))}: {ATU[0][1].lower()}.', f'{sum(len(x[2]) for x in ATU)} novidades'),
+             ('guia-do-vendedor.html', 'livro', 'Guia do Vendedor', 'Rotina do dia, passo a passo da venda, objeções, entrega, trava e onde pedir ajuda.', f'{len(GV)} assuntos'),
              ('guia-do-gerente.html', 'loja', 'Guia do Gerente', 'Equipe, cobrança, repasses, estornos, licenças, estoque e caixa.', f'{len(GG)} assuntos'),
              ('mensagens.html', 'msg', 'Mensagens prontas', 'Textos para o cliente: proposta, lembrete, atraso, bloqueio, contrato. Copie ou mande no WhatsApp.', f'{sum(len(l) for _, l in MSGS)} mensagens'),
              ('resolve-rapido.html', 'raio', 'Resolve Rápido', 'O problema e a solução em poucos passos: pagou e não liberou, trava, acesso, cancelamento.', f'{len(RR)} soluções'),
@@ -457,5 +496,5 @@ def gerar_index():
 
 if __name__ == '__main__':
     d = os.path.dirname(os.path.abspath(__file__))
-    for nome, fn in [('index.html', gerar_index), ('guia-do-vendedor.html', gerar_gv), ('guia-do-gerente.html', gerar_gg), ('mensagens.html', gerar_msgs), ('resolve-rapido.html', gerar_rr), ('faq.html', gerar_faq), ('codigos.html', gerar_cod)]:
+    for nome, fn in [('index.html', gerar_index), ('atualizacoes.html', gerar_atu), ('guia-do-vendedor.html', gerar_gv), ('guia-do-gerente.html', gerar_gg), ('mensagens.html', gerar_msgs), ('resolve-rapido.html', gerar_rr), ('faq.html', gerar_faq), ('codigos.html', gerar_cod)]:
         open(os.path.join(d, nome), 'w').write(fn()); print('ok', nome)
