@@ -15,7 +15,7 @@
   let indice=null;
   async function carregarIndice(){
     if(indice) return indice; indice=[];
-    const paginas=[['guia-do-vendedor.html','Guia do Vendedor'],['resolve-rapido.html','Resolve Rápido'],['faq.html','Perguntas frequentes'],['codigos.html','Códigos de erro']];
+    const paginas=[['guia-do-vendedor.html','Guia do Vendedor'],['guia-do-gerente.html','Guia do Gerente'],['mensagens.html','Mensagens prontas'],['resolve-rapido.html','Resolve Rápido'],['faq.html','Perguntas frequentes'],['codigos.html','Códigos de erro']];
     await Promise.all(paginas.map(async([url,nome])=>{ try{ const h=await (await fetch(url,{cache:'no-cache'})).text(), d=new DOMParser().parseFromString(h,'text/html');
       d.querySelectorAll('[data-busca]').forEach(b=>{ const t=(b.querySelector('h2,summary,.tt')||b).textContent.trim().replace(/\s+/g,' '); indice.push({url:url+(b.id?'#'+b.id:''),pag:nome,t,txt:b.textContent.replace(/\s+/g,' ')}); }); }catch(e){} }));
     return indice;
@@ -32,4 +32,15 @@
     const v=$('#vazio'); if(v) v.classList.toggle('oculto',n>0);
   }
   const p=new URLSearchParams(location.search).get('q'); if(p){ q.value=p; buscar(); }
+})();
+/* dez/2026: copiar mensagens, mandar no WhatsApp e checklists que lembram do que já foi feito no dia */
+(function(){
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('[data-copiar]'); if(c){ const t=document.getElementById(c.dataset.copiar)?.innerText||''; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{ const o=c.textContent; c.textContent='Copiado ✓'; c.classList.add('ok'); setTimeout(()=>{ c.textContent=o; c.classList.remove('ok'); },1600); },()=>prompt('Copie o texto:',t)); return; }
+    const w=e.target.closest('[data-wa]'); if(w){ const t=document.getElementById(w.dataset.wa)?.innerText||''; window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener'); }
+  });
+  const dia=new Date().toISOString().slice(0,10);
+  document.querySelectorAll('.check[data-id]').forEach(l=>{ const k='nxchk:'+l.dataset.id+':'+dia; let s={}; try{ s=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+    l.querySelectorAll('input').forEach((i,n)=>{ i.checked=!!s[n]; i.closest('li').classList.toggle('feito',i.checked);
+      i.addEventListener('change',()=>{ s[n]=i.checked; i.closest('li').classList.toggle('feito',i.checked); try{ localStorage.setItem(k,JSON.stringify(s)); }catch(e){} }); }); });
 })();
